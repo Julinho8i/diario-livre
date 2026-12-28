@@ -40,17 +40,26 @@ fotos, áudio, lembretes e busca — construído do zero em Kotlin/Compose.
 
 ## Como compilar
 
+### No GitHub Actions (recomendado)
+Cada push na branch `main` dispara o workflow `.github/workflows/android.yml`,
+que baixa o Gradle 8.9 + Android SDK 35, compila o APK de debug e publica como
+artifact na aba **Actions** do repositório:
+https://github.com/Julinho8i/diario-livre/actions
+
+### Localmente
 ```bash
-# Gere o Gradle Wrapper uma vez, se necessário:
-#   gradle wrapper --gradle-version 8.9
+# Gere o Gradle Wrapper uma vez (precisa de conexão e ~1 GB de RAM livre):
+gradle wrapper --gradle-version 8.9 --distribution-type bin
+
 ./gradlew assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-> O `gradle/wrapper/gradle-wrapper.jar` não acompanha este scaffold: rode
-> `gradle wrapper` (ou o instalador do Android Studio) para gerá-lo antes
-> do primeiro build. As dependências são resolvidas via Google Maven e
-> Maven Central conforme `gradle/libs.versions.toml`.
+> O `gradle/wrapper/gradle-wrapper.jar` não acompanha este scaffold porque não
+> houve memória suficiente para gerá-lo neste ambiente. No GitHub Actions o
+> Gradle 8.9 é baixado diretamente, então não é necessário commitar o wrapper.
+> As dependências são resolvidas via Google Maven e Maven Central conforme
+> `gradle/libs.versions.toml`.
 
 ## Estrutura
 
