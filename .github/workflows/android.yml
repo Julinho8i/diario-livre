@@ -24,9 +24,7 @@ jobs:
       - name: Configurar Android SDK (API 35, build-tools 35.0.0)
         uses: android-actions/setup-android@v4
         with:
-          api-level: 35
-          target: android-35
-          build-tools: 35.0.0
+          packages: platform-tools platforms;android-35 build-tools;35.0.0
 
       - name: Instalar Gradle 8.9 (autossuficiente, sem depender de gradlew commitado)
         run: |
