@@ -1,7 +1,6 @@
 package org.opendiario.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.biometric.BiometricManager
@@ -33,11 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.opendiario.app.ui.JournalApp
 import org.opendiario.app.ui.JournalViewModel
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
 
     private var initialEntryId: Long? = null
 
@@ -89,7 +89,7 @@ private fun DiarioTheme(content: @Composable () -> Unit) {
 
 @Composable
 private fun LockScreen(onUnlock: () -> Unit) {
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = LocalContext.current as? FragmentActivity
     var message by remember { mutableStateOf<String?>(null) }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -129,7 +129,7 @@ private fun LockScreen(onUnlock: () -> Unit) {
 }
 
 private fun showBiometricPrompt(
-    activity: ComponentActivity,
+    activity: FragmentActivity,
     onSuccess: () -> Unit,
     onError: (String) -> Unit
 ) {
